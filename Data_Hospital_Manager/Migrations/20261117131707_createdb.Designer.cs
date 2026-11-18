@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Data_Hospital_Manager.Migrations
 {
     [DbContext(typeof(HospitalDbContext))]
-    [Migration("20261006111706_CreateDB")]
-    partial class CreateDB
+    [Migration("20261117131707_createdb")]
+    partial class createdb
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -64,6 +64,28 @@ namespace Data_Hospital_Manager.Migrations
                     b.HasIndex("HospitalId");
 
                     b.ToTable("Doctors");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Email = "email@mail.com",
+                            FirstName = "Ivan",
+                            HospitalId = 1,
+                            LastName = "Petrov",
+                            PhoneNumber = "0888888888",
+                            Specialty = "Cardiology"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Email = "gmail@gmail.com",
+                            FirstName = "Georgi",
+                            HospitalId = 2,
+                            LastName = "Ivanov",
+                            PhoneNumber = "0899999999",
+                            Specialty = "Neurology"
+                        });
                 });
 
             modelBuilder.Entity("Data_Hospital_Manager.Entities.DoctorPatient", b =>
@@ -79,6 +101,18 @@ namespace Data_Hospital_Manager.Migrations
                     b.HasIndex("PatientId");
 
                     b.ToTable("DoctorPatients");
+
+                    b.HasData(
+                        new
+                        {
+                            DoctorId = 1,
+                            PatientId = 1
+                        },
+                        new
+                        {
+                            DoctorId = 2,
+                            PatientId = 2
+                        });
                 });
 
             modelBuilder.Entity("Data_Hospital_Manager.Entities.Hospital", b =>
@@ -118,6 +152,30 @@ namespace Data_Hospital_Manager.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Hospitals");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Address = "Kazanlak",
+                            BedsCount = 200,
+                            CreatedOn = new DateTime(2026, 11, 17, 15, 17, 7, 579, DateTimeKind.Local).AddTicks(1682),
+                            Email = "hospital1@gmail.com",
+                            IsDeleted = false,
+                            Name = "MBAL Kazanlak",
+                            PhoneNumber = "1234567890"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Address = "Stara Zagora",
+                            BedsCount = 350,
+                            CreatedOn = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "hospital2@gmail.com",
+                            IsDeleted = false,
+                            Name = "UMBAL Stara Zagora",
+                            PhoneNumber = "1261502980"
+                        });
                 });
 
             modelBuilder.Entity("Data_Hospital_Manager.Entities.Patient", b =>
@@ -149,6 +207,24 @@ namespace Data_Hospital_Manager.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Patients");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Email = "email@email.com",
+                            FirstName = "Petar",
+                            LastName = "Petrov",
+                            PhoneNumber = "0888888888"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Email = "gmail@email.com",
+                            FirstName = "Georgi",
+                            LastName = "Georgiev",
+                            PhoneNumber = "0899999999"
+                        });
                 });
 
             modelBuilder.Entity("Data_Hospital_Manager.Entities.Doctor", b =>

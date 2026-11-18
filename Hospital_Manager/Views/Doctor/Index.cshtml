@@ -28,7 +28,7 @@
         <select id="sortOrder" class="form-control" >
             <option value="name_asc">Name A-Z</option>
             <option value="name_desc">Name Z-A</option>
-            <option value="speciality">Speciality A-Z</option>
+            <option value="sortOrder">Speciality A-Z</option>
         </select>
     </div>
     <div class="col-md-3 d-flex align-items-end">
@@ -54,7 +54,7 @@
         </tr>
     </thead>
 
-    <tbody id="dotorsTable">
+    <tbody id="doctorsTable">
         @foreach (var doctor in Model)
         {
             <tr>
@@ -90,3 +90,8 @@
         }
     </tbody>
 </table>
+@section Scripts {
+    <script src="~/js/DoctorFilter.js"
+            asp-append-version="true">
+    </script>
+}
