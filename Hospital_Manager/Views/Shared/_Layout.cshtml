@@ -38,6 +38,10 @@
                             <a class="nav-link text-dark" asp-controller="Patient" asp-action="Index">Patients</a>
                         </li>
                     </ul>
+                    
+                   
+                    <partial name="_LoginPartial" />
+
                 </div>
             </div>
         </nav>
@@ -47,7 +51,6 @@
             @RenderBody()
         </main>
     </div>
-
     <footer class="border-top footer text-muted">
         <div class="container">
             &copy; 2026 - Hospital_Manager
