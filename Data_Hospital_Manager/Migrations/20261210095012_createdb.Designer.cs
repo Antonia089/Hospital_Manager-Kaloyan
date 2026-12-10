@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Data_Hospital_Manager.Migrations
 {
     [DbContext(typeof(HospitalDbContext))]
-    [Migration("20261209081100_createdb")]
+    [Migration("20261210095012_createdb")]
     partial class createdb
     {
         /// <inheritdoc />
@@ -166,7 +166,7 @@ namespace Data_Hospital_Manager.Migrations
                             Id = 1,
                             Address = "Kazanlak",
                             BedsCount = 200,
-                            CreatedOn = new DateTime(2026, 12, 9, 10, 11, 0, 507, DateTimeKind.Local).AddTicks(9615),
+                            CreatedOn = new DateTime(2026, 12, 10, 11, 50, 11, 217, DateTimeKind.Local).AddTicks(8149),
                             Email = "hospital1@gmail.com",
                             IsDeleted = false,
                             Name = "MBAL Kazanlak",

@@ -1,13 +1,14 @@
 ﻿using Data_Hospital_Manager;
 using Data_Hospital_Manager.Entities;
+using Hospital_Manager.Core.Interfaces;
+using Hospital_Manager.ViewModels.Hospital;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Hospital_Manager.ViewModels.Hospital;
-using Hospital_Manager.Core.Interfaces;
 
 namespace Hospital_Manager.Controllers
 {
-
+    [Authorize]
     public class HospitalController : Controller
     {
 

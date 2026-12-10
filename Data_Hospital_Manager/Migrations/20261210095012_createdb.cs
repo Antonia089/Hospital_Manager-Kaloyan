@@ -262,7 +262,7 @@ namespace Data_Hospital_Manager.Migrations
                 columns: new[] { "Id", "Address", "BedsCount", "CreatedOn", "Email", "IsDeleted", "Name", "PhoneNumber" },
                 values: new object[,]
                 {
-                    { 1, "Kazanlak", 200, new DateTime(2026, 12, 9, 10, 11, 0, 507, DateTimeKind.Local).AddTicks(9615), "hospital1@gmail.com", false, "MBAL Kazanlak", "1234567890" },
+                    { 1, "Kazanlak", 200, new DateTime(2026, 12, 10, 11, 50, 11, 217, DateTimeKind.Local).AddTicks(8149), "hospital1@gmail.com", false, "MBAL Kazanlak", "1234567890" },
                     { 2, "Stara Zagora", 350, new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "hospital2@gmail.com", false, "UMBAL Stara Zagora", "1261502980" }
                 });
 
