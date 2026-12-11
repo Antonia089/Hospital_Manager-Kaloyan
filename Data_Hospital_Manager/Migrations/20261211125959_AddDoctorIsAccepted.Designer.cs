@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Data_Hospital_Manager.Migrations
 {
     [DbContext(typeof(HospitalDbContext))]
-    [Migration("20261210095012_createdb")]
-    partial class createdb
+    [Migration("20261211125959_AddDoctorIsAccepted")]
+    partial class AddDoctorIsAccepted
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -44,6 +44,9 @@ namespace Data_Hospital_Manager.Migrations
 
                     b.Property<int>("HospitalId")
                         .HasColumnType("int");
+
+                    b.Property<bool>("IsAccepted")
+                        .HasColumnType("bit");
 
                     b.Property<string>("LastName")
                         .IsRequired()
@@ -79,6 +82,7 @@ namespace Data_Hospital_Manager.Migrations
                             Email = "email@mail.com",
                             FirstName = "Ivan",
                             HospitalId = 1,
+                            IsAccepted = true,
                             LastName = "Petrov",
                             PhoneNumber = "0888888888",
                             Specialty = "Cardiology"
@@ -89,6 +93,7 @@ namespace Data_Hospital_Manager.Migrations
                             Email = "gmail@gmail.com",
                             FirstName = "Georgi",
                             HospitalId = 2,
+                            IsAccepted = true,
                             LastName = "Ivanov",
                             PhoneNumber = "0899999999",
                             Specialty = "Neurology"
@@ -166,7 +171,7 @@ namespace Data_Hospital_Manager.Migrations
                             Id = 1,
                             Address = "Kazanlak",
                             BedsCount = 200,
-                            CreatedOn = new DateTime(2026, 12, 10, 11, 50, 11, 217, DateTimeKind.Local).AddTicks(8149),
+                            CreatedOn = new DateTime(2026, 12, 11, 14, 59, 59, 40, DateTimeKind.Local).AddTicks(9289),
                             Email = "hospital1@gmail.com",
                             IsDeleted = false,
                             Name = "MBAL Kazanlak",
