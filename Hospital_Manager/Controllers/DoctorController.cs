@@ -43,6 +43,7 @@ namespace Hospital_Manager.Controllers
             return View(model);
         }
         [AllowAnonymous]
+        [HttpGet]
         public async Task<IActionResult> GetFilteredDoctors(string? search, string? specialty, string? sortOrder)
         {
             var doctors = await _doctorService.GetAllDoctorsAsync(search, specialty, sortOrder);
