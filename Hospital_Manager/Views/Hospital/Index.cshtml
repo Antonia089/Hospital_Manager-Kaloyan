@@ -11,11 +11,15 @@
     </div>
 }
 <p>
-    <a asp-action="Create">Create New Hospital</a> |
+@if (User.IsInRole("Admin"))
+{
+    <a asp-action="Create">Create New Hospital</a> 
+}
     <a asp-controller="Doctor"
        asp-action="Index">
         View Doctors
     </a>
+
 </p>
 <form asp-controller="Hospital" asp-action="Index" method="get">
 
@@ -108,9 +112,19 @@
                     @Html.DisplayFor(modelItem => item.BedsCount)
                 </td>
                 <td>
-                    <a asp-controller="Hospital" asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
-                    <a asp-controller="Hospital" asp-action="Details" asp-route-id="@item.Id">Details</a> |
-                    <a asp-controller="Hospital" asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                    @if(User.IsInRole("Admin"))
+                   {
+                       <p>
+                    <a asp-controller="Hospital" asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                        </p>
+                    }
+                    
+                    <a asp-controller="Hospital" asp-action="Details" asp-route-id="@item.Id">Details</a>
+                    
+                  @if (User.IsInRole("Admin"))
+                  {<p>
+                    <a asp-controller="Hospital" asp-action="Delete" asp-route-id="@item.Id">Delete</a></p>
+                  }
                 </td>
             </tr>
         }

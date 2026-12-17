@@ -1,8 +1,11 @@
 ﻿using Data_Hospital_Manager.Entities;
+using Hospital_Manager.Core.Interfaces;
+using Hospital_Manager.Core.Services;
 using Hospital_Manager.ViewModels.User;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace Hospital_Manager.Controllers
 {
@@ -10,16 +13,23 @@ namespace Hospital_Manager.Controllers
     {
         private readonly SignInManager<User> signInManager;
         private readonly UserManager<User> userManager;
+        private readonly IHospitalService hospitalService;
 
-        public AccountController(SignInManager<User> signInManager, UserManager<User> userManager)
+        public AccountController(SignInManager<User> signInManager, UserManager<User> userManager,IHospitalService hs)
         {
             this.signInManager = signInManager;
             this.userManager = userManager;
+            hospitalService = hs;
+        }
+        private async Task PopularRegisterDropdown()
+        {
+            ViewBag.Hospitals = new SelectList(await hospitalService.GetAllHospitalsAsync(), "Id", "Name");
         }
 
         [HttpGet]
-        public IActionResult Login()
+        public async Task<IActionResult> Login()
         {
+            await PopularRegisterDropdown();
             return View();
         }
         [HttpPost]
@@ -82,5 +92,6 @@ namespace Hospital_Manager.Controllers
         {
             return View();
         }
+      
     }
 }

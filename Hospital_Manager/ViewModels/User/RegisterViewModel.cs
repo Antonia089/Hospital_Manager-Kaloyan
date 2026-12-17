@@ -22,5 +22,14 @@ namespace Hospital_Manager.ViewModels.User
         [DataType(DataType.Password)]
         [Compare("Password")]
         public string ConfirmPassword { get; set; }=string.Empty;
+        [Required]
+        public string Role { get; set; }=string.Empty;
+        [Required]
+        [Phone]
+        public string PhoneNumber { get; set; }=string.Empty;   
+
+        [StringLength(50)]
+        public string Specialty { get; set; }=string.Empty;
+        public int? HospitalId { get; set; }
     }
 }

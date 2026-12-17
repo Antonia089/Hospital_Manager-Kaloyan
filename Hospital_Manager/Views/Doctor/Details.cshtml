@@ -58,6 +58,26 @@
 </div>
 
 <div>
-    <a asp-action="Edit" asp-route-id="@Model.Id">Edit</a> |
+    @if (User.IsInRole("Admin"))
+    {
+        <h4>Patients</h4>
+        if(Model.Patients.Any())
+        {
+            <select class="form-select">
+                <option selected disabled>View a Patient</option>
+                @foreach (var item in Model.Patients)
+                {
+                    <option>@item</option>
+                }
+            </select>
+        }
+        else
+        {
+            <p>No patients assigned to this doctor.</p>
+        }
+
+
+        <a asp-action="Edit" asp-route-id="@Model.Id">Edit</a>
+    }
     <a asp-action="Index">Back to List</a>
 </div>
